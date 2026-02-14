@@ -1,0 +1,197 @@
+# 纸样信息模板
+
+## YAML格式模板
+
+```yaml
+pattern:
+  # 基本信息
+  name: "纸样名称"
+  brand: "品牌/设计师"
+  code: "纸样编号"
+  category: "上衣/裤子/裙子/连衣裙/外套"
+  style: "款式描述"
+  
+  # 尺码信息
+  base_size: "L"
+  size_range: [S, M, L, XL, 2XL, 3XL]
+  gender: "women/men/unisex"
+  
+  # 难度等级
+  difficulty: "beginner/intermediate/advanced"
+  
+  # 成品尺寸表（关键！用于放码）
+  size_chart:
+    S:
+      bust: 84
+      waist: 68
+      hip: 90
+      shoulder: 37
+      back_length: 39
+      sleeve: 57
+      inseam: 70
+    M:
+      bust: 88
+      waist: 72
+      hip: 94
+      shoulder: 38
+      back_length: 39.5
+      sleeve: 57.5
+      inseam: 71
+    L:
+      bust: 92
+      waist: 76
+      hip: 98
+      shoulder: 39
+      back_length: 40
+      sleeve: 58
+      inseam: 72
+    XL:
+      bust: 96
+      waist: 80
+      hip: 102
+      shoulder: 40
+      back_length: 40.5
+      sleeve: 58.5
+      inseam: 73
+    2XL:
+      bust: 100
+      waist: 84
+      hip: 106
+      shoulder: 41
+      back_length: 41
+      sleeve: 59
+      inseam: 74
+  
+  # 成衣尺寸（基础码）
+  finished_measurements:
+    L:
+      bust: 96
+      waist: 80
+      hip: 102
+      length: 65
+      sleeve_length: 58
+  
+  # 裁片列表
+  pieces:
+    - id: "front"
+      name: "前片"
+      name_en: "Front"
+      cut_count: 1
+      fold: false
+      grainline: "直丝"  # 直丝/横丝/斜丝
+      length: 70  # cm
+      width: 50   # cm
+      seam_allowance: 1  # cm
+      
+    - id: "back"
+      name: "后片"
+      name_en: "Back"
+      cut_count: 1
+      fold: false
+      grainline: "直丝"
+      length: 70
+      width: 45
+      seam_allowance: 1
+      
+    - id: "sleeve"
+      name: "袖子"
+      name_en: "Sleeve"
+      cut_count: 2
+      fold: false
+      grainline: "直丝"
+      length: 60
+      width: 40
+      seam_allowance: 1
+      
+    - id: "collar"
+      name: "领子"
+      name_en: "Collar"
+      cut_count: 2  # 面+里
+      fold: false
+      grainline: "直丝"
+      length: 50
+      width: 8
+      seam_allowance: 0.6
+      
+    - id: "cuff"
+      name: "袖口"
+      name_en: "Cuff"
+      cut_count: 2
+      fold: false
+      grainline: "直丝"
+      length: 25
+      width: 6
+      seam_allowance: 0.6
+  
+  # 辅料清单
+  notions:
+    - item: "纽扣"
+      size: "15mm"
+      quantity: "6颗"
+      
+    - item: "拉链"
+      length: "40cm"
+      type: "隐形拉链"
+      quantity: "1条"
+      
+    - item: "松紧带"
+      width: "2cm"
+      length: "60cm"
+      quantity: "1根"
+  
+  # 制作说明
+  instructions:
+    - step: 1
+      title: "裁剪"
+      description: "按裁片图纸裁剪所有布料"
+      
+    - step: 2
+      title: "缝合肩缝"
+      description: "前后片正面相对，缝合肩缝"
+      
+    - step: 3
+      title: "装袖子"
+      description: "将袖子与衣身袖窿缝合"
+  
+  # 推荐面料
+  suggested_fabrics:
+    - "棉布"
+    - "亚麻"
+    - "真丝双绉"
+    - "人造棉"
+  
+  # 用量估算（基础码）
+  fabric_requirements:
+    width_110cm: "2.0米"
+    width_140cm: "1.5米"
+  
+  # 标签
+  tags:
+    - "春夏"
+    - "日常"
+    - "复古"
+    - "法式"
+  
+  # 备注
+  notes: |
+    - 缝份1cm（已包含在纸样中）
+    - 建议制作前先试样
+    - 可根据个人喜好调整领深
+  
+  # 修改历史
+  modifications:
+    - date: "2025-02-14"
+      description: "加长衣长5cm"
+      modified_by: "username"
+      
+    - date: "2025-01-20"
+      description: "缩小领口"
+      modified_by: "username"
+```
+
+## 使用说明
+
+1. 复制此模板到新文件
+2. 根据实际情况填写各项信息
+3. 保存为 `[纸样名称].yaml`
+4. 用于放码计算和用量估算
